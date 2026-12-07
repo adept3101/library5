@@ -1,9 +1,11 @@
+package data;
+
 public final class Book {
     private final String title;
     private final int publishYear;
     private final String author;
 
-    private Book(Builder builder) {
+    public Book(Builder builder) {
         this.title = builder.title;
         this.publishYear = builder.publishYear;
         this.author = builder.author;
@@ -28,6 +30,13 @@ public final class Book {
         private String title;
         private int publishYear;
         private String author;
+
+        public Builder(String title, int publishYear, String author) {
+            this.title = title;
+            this.publishYear = publishYear;
+            this.author = author;
+        }
+
 
         public Builder setTitle (String title) {
             this.title = title;
