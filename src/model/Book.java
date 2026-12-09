@@ -1,13 +1,19 @@
+package model;
+
 public final class Book {
     private final String title;
     private final int publishYear;
     private final String author;
 
     private Book(Builder builder) {
-        this.title = builder.title;
+        this.title = builder.title.trim(); // trim() для удаления пробелов
         this.publishYear = builder.publishYear;
-        this.author = builder.author;
+        this.author = builder.author.trim();
     }
+
+  public static Builder builder() {
+    return new Builder();
+  }
 
     public String getTitle() {
         return title;
