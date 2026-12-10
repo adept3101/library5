@@ -32,6 +32,22 @@ public final class Book {
     return "Название " + title + ", год выпуска " + publishYear + ", автор " + author;
   }
 
+  @Override
+  public boolean equals(Object o) {
+    if (this == o)
+      return true;
+    if (!(o instanceof Book book))
+      return false;
+    return publishYear == book.publishYear
+        && title.equals(book.title)
+        && author.equals(book.author);
+  }
+
+  @Override
+  public int hashCode() {
+    return java.util.Objects.hash(title, publishYear, author);
+  }
+
   public static class Builder {
     private String title;
     private int publishYear;
@@ -56,20 +72,5 @@ public final class Book {
       return new Book(this);
     }
 
-    @Override
-    public boolean equals(Object o) {
-      if (this == o)
-        return true;
-      if (!(o instanceof Book book))
-        return false;
-      return publishYear == book.publishYear
-          && title.equals(book.title)
-          && author.equals(book.author);
-    }
-
-    @Override
-    public int hashCode() {
-      return java.util.Objects.hash(title, publishYear, author);
-    }
   }
 }
